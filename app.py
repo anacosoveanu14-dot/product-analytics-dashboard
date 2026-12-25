@@ -175,20 +175,21 @@ def sync():
         return redirect(url_for("index", status="error"))
 
 
+init_db()
+
+try:
+    sync_products()
+
+except (
+    requests.RequestException,
+    ValueError,
+    KeyError,
+    TypeError,
+    sqlite3.Error
+):
+    print("API unavailable. Using saved data.")
+
+
 if __name__ == "__main__":
-
-    init_db()
-
-    try:
-        sync_products()
-
-    except (
-        requests.RequestException,
-        ValueError,
-        KeyError,
-        TypeError,
-        sqlite3.Error
-    ):
-        print("API unavailable. Using saved data.")
 
     app.run(debug=False)
